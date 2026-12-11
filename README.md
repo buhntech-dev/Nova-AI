@@ -1,42 +1,38 @@
 # NOVA AI — GitHub-only edition
 
-NOVA ist in dieser Variante eine **statische Browser-Anwendung**. Sie kann direkt aus diesem GitHub-Repository mit GitHub Pages veröffentlicht werden. Es werden kein Node-Server, kein Hosting-Anbieter und keine API-Schlüssel benötigt.
+NOVA ist eine statische Browser-Anwendung und wird über GitHub Pages veröffentlicht. Es gibt keinen Node-Server und keinen externen Hosting-Anbieter.
 
-## GitHub Pages aktivieren
+## Veröffentlichung
 
-1. Öffne **Settings → Pages** in diesem Repository.
-2. Wähle bei **Build and deployment** die Option **GitHub Actions**.
-3. Der Workflow `.github/workflows/pages.yml` veröffentlicht den Ordner `public/`.
-4. Nach dem erfolgreichen Workflow ist NOVA unter `https://buhntech-dev.github.io/Nova-AI/` erreichbar.
+1. Repository **Settings → Pages** öffnen.
+2. Unter **Build and deployment** als Source **GitHub Actions** wählen.
+3. Der Workflow `.github/workflows/pages.yml` veröffentlicht den Ordner `public/` bei jedem Push auf `main`.
+4. Website: https://buhntech-dev.github.io/Nova-AI/
 
-Jeder Push auf `main` veröffentlicht die Website erneut.
+## NOVA 2.1
 
-## Funktionen in der GitHub-only-Version
-
-- Responsive NOVA-Oberfläche
-- Browser-Chat mit einfachen lokalen Befehlen
-- Aufgaben erstellen, abhaken und löschen
-- Notizen im lokalen Browser-Gedächtnis speichern
-- Browser-Spracherkennung und Sprachausgabe (Browser-/Berechtigungsabhängig)
+- Responsive Dashboard und Chat
+- Aufgaben erstellen, bearbeiten, abhaken, wieder öffnen und löschen
+- Lokales Gedächtnis mit Bearbeiten und Löschen
 - Gesprächsverlauf lokal speichern
+- Browser-Spracherkennung und Sprachausgabe, soweit unterstützt
+- Optionale Unterstützung für die integrierte **Browser Prompt API** (`LanguageModel`) für lokale generative Antworten, wenn Browser, Version und Gerät diese API bereitstellen
 
-## Ehrliche technische Grenzen
+## KI-Hinweis
 
-GitHub Pages liefert nur statische Dateien aus. Es führt **keinen** Node.js-Prozess, keine SQLite-Datenbank und keine KI-Modelle serverseitig aus. Deshalb gilt:
+GitHub Pages führt keinen Server und kein KI-Modell aus. NOVA versucht deshalb ausschließlich eine bereits im Browser verfügbare lokale KI-Schnittstelle zu nutzen. Wenn `LanguageModel` nicht verfügbar ist, bleibt der Chat bei lokalen Befehlen und einfachen Antworten. Es wird kein externer KI-Anbieter und kein API-Schlüssel eingebunden. Die Verfügbarkeit der Browser-KI ist abhängig von Browser, Version, Gerät und dessen Einstellungen.
 
-- Die aktuelle GitHub-only-Version verwendet einen kleinen regelbasierten Browser-Core, **kein großes generatives KI-Modell**.
-- Aufgaben, Notizen und Gesprächsverlauf liegen in `localStorage` des jeweiligen Browsers. Sie synchronisieren sich nicht zwischen Geräten und können beim Löschen der Browserdaten verloren gehen.
-- NOVA arbeitet nicht im Hintergrund weiter, wenn die Seite geschlossen ist.
-- Das Mikrofon wird nur nach einer bewussten Aktion gestartet; es gibt kein dauerhaftes Aktivierungswort.
-- Für echte generative KI, zentrale Synchronisierung oder einen dauerhaft laufenden Agenten wäre ein zusätzlicher Rechen-/Backend-Dienst erforderlich.
+## Speicherung und Datenschutz
 
-## Projektstruktur
+Aufgaben, Notizen, Einstellungen und Chat-Verlauf werden mit `localStorage` auf dem jeweiligen Gerät gespeichert. Sie werden nicht automatisch synchronisiert. Wer Browserdaten löscht, kann diese Inhalte verlieren. Die lokale Browser-KI verarbeitet Inhalte auf dem Gerät; die genauen Funktionen und Datenschutzbedingungen der Browser-KI hängen vom jeweiligen Browser ab.
 
-- `public/index.html`: Benutzeroberfläche
-- `public/styles.css`: Design
-- `public/app.js`: Browser-Core und lokale Speicherung
-- `.github/workflows/pages.yml`: automatische Veröffentlichung über GitHub Pages
+## Sprachfunktionen
 
-## Datenschutz
+Mikrofon und Sprachausgabe sind Browser-Funktionen. Die Spracheingabe startet erst nach einem Klick und nach erteilter Mikrofonberechtigung. Es gibt kein dauerhaftes Aktivierungswort und keine Hintergrundüberwachung.
 
-Alle persönlichen Inhalte werden lokal im Browser gespeichert. Sie werden nicht an einen NOVA-Server übertragen. Teile deinen Browser nicht mit anderen Personen, wenn deine lokalen NOVA-Notizen privat bleiben sollen.
+## Dateien
+
+- `public/index.html` — Oberfläche
+- `public/styles.css` — Design
+- `public/app.js` — Browser-Core, lokale KI-Anbindung, Sprache und Speicherung
+- `.github/workflows/pages.yml` — GitHub Pages Deployment
