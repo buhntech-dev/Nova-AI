@@ -1,64 +1,36 @@
 <!doctype html>
 <html lang="de">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#07111f">
-  <title>NOVA AI — Personal Assistant</title>
-  <link rel="stylesheet" href="/styles.css">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070b13"><meta name="description" content="NOVA – dein persönliches KI-Assistenzsystem">
+  <title>NOVA AI — Personal Intelligence</title><link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <div class="shell">
-    <aside class="sidebar">
-      <div class="brand"><div class="brand-mark">N</div><div><b>NOVA</b><small>PERSONAL AI</small></div></div>
-      <div class="nav-label">WORKSPACE</div>
-      <button class="nav active" data-view="assistant"><span>◉</span> Assistent</button>
-      <button class="nav" data-view="tasks"><span>▤</span> Aufgaben <em id="task-count">0</em></button>
-      <button class="nav" data-view="memory"><span>✧</span> Gedächtnis</button>
-      <div class="sidebar-bottom">
-        <div class="connection"><i id="status-dot"></i><span id="status-text">Verbinde…</span></div>
-        <div class="user"><div class="avatar">D</div><div><b>Administrator</b><small>Lokales Profil</small></div></div>
-      </div>
-    </aside>
-    <main class="main">
-      <header class="topbar">
-        <div><div class="eyebrow">PERSONAL INTELLIGENCE SYSTEM</div><h1 id="page-title">Guten Tag.</h1></div>
-        <div class="top-actions"><span class="secure">⌑ PRIVAT</span><button class="icon-btn" id="clear-chat" title="Chat löschen">⌫</button></div>
-      </header>
-      <section id="assistant-view" class="view">
-        <div class="hero">
-          <div class="orb-wrap"><div class="orb-ring ring-one"></div><div class="orb-ring ring-two"></div><div class="orb"><div class="orb-core"></div></div></div>
-          <div class="hero-copy"><div class="eyebrow cyan">NOVA SYSTEM ONLINE</div><h2>Ich bin bereit.</h2><p>Sprich mit mir. Ich helfe dir, plane Aufgaben und behalte wichtige Dinge im Blick.</p><div class="hero-status"><i></i> <span id="voice-state">Sprachsystem bereit</span></div></div>
-        </div>
-        <div class="chat-panel">
-          <div class="panel-heading"><div><b>Gespräch</b><small>Natürliche Sprachinteraktion</small></div><span class="live-pill">● LIVE</span></div>
-          <div id="chat-log" class="chat-log"><div class="message assistant"><div class="message-avatar">N</div><div class="bubble"><b>NOVA</b><p>Hallo! Ich bin NOVA. Was kann ich heute für dich erledigen?</p></div></div></div>
-          <div class="composer">
-            <button id="mic-btn" class="mic-btn" title="Spracheingabe starten">🎙</button>
-            <input id="message-input" autocomplete="off" placeholder="Schreib NOVA eine Nachricht …">
-            <button id="send-btn" class="send-btn">Senden <span>➜</span></button>
-          </div>
-          <div class="composer-note">Enter zum Senden · Mikrofon benötigt Browser-Berechtigung · Sprache wird lokal im Browser erkannt</div>
-        </div>
-        <div class="quick-actions">
-          <button data-prompt="Erstelle eine Aufgabe: Meine Projekte überprüfen"><span>＋</span> Aufgabe erstellen</button>
-          <button data-prompt="Hilf mir, meinen Tag zu planen."><span>◷</span> Tag planen</button>
-          <button data-prompt="Erkläre mir, welche Funktionen du aktuell ausführen kannst."><span>✧</span> Fähigkeiten anzeigen</button>
-        </div>
-      </section>
-      <section id="tasks-view" class="view hidden">
-        <div class="section-intro"><div><div class="eyebrow cyan">PRODUCTIVITY</div><h2>Aufgaben</h2><p>Deine Aufgaben an einem zentralen Ort.</p></div></div>
-        <form id="task-form" class="add-form"><input id="task-title" placeholder="Neue Aufgabe …" required><button class="send-btn">Hinzufügen ＋</button></form>
-        <div id="task-list" class="item-list"></div>
-      </section>
-      <section id="memory-view" class="view hidden">
-        <div class="section-intro"><div><div class="eyebrow cyan">LONG-TERM CONTEXT</div><h2>Gedächtnis</h2><p>Notizen, die NOVA in späteren Gesprächen berücksichtigen kann.</p></div></div>
-        <form id="memory-form" class="add-form"><input id="memory-content" placeholder="Was soll NOVA behalten?" required><button class="send-btn">Speichern ＋</button></form>
-        <div id="memory-list" class="item-list"></div>
-      </section>
-      <footer> NOVA AI <span>•</span> Persönlicher Assistent <span>•</span> Deine Daten bleiben auf deinem Server</footer>
-    </main>
-  </div>
-  <script src="/app.js"></script>
-</body>
-</html>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="#" aria-label="NOVA Start"><span class="brand-orb">N</span><span><b>NOVA</b><small>PERSONAL INTELLIGENCE</small></span></a>
+    <div class="nav-caption">DEIN SYSTEM</div>
+    <button class="nav active" data-view="dashboard"><span>◈</span> Übersicht</button>
+    <button class="nav" data-view="assistant"><span>✧</span> Mit NOVA sprechen</button>
+    <button class="nav" data-view="tasks"><span>▤</span> Aufgaben <em id="task-count">0</em></button>
+    <button class="nav" data-view="memory"><span>⌘</span> Gedächtnis</button>
+    <button class="nav" data-view="abilities"><span>◉</span> Fähigkeiten</button>
+    <div class="sidebar-foot"><div class="status-line"><i id="status-dot"></i><span id="status-text">System wird gestartet</span></div><div class="profile"><div class="avatar">D</div><div><b>Dein NOVA</b><small>Persönlicher Modus</small></div></div></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><div class="eyebrow">PERSONAL INTELLIGENCE SYSTEM <span class="version">V2.0</span></div><h1 id="page-title">Dein Kontrollzentrum</h1></div><div class="top-actions"><span class="privacy"><i></i> LOKALES GEDÄCHTNIS</span><button class="icon-btn" id="clear-chat" title="Gesprächsverlauf löschen">⌫</button></div></header>
+    <section class="view" id="dashboard-view">
+      <div class="welcome"><div><div class="eyebrow cyan">DEIN ASSISTENT. DEIN SYSTEM.</div><h2>Guten Tag.</h2><p>Ich bin NOVA. Ich kann mit dir sprechen, Informationen behalten und deine Aufgaben organisieren.</p><button class="primary" data-go="assistant">Gespräch starten <span>↗</span></button></div><div class="core-visual"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="core"><span>N</span></div><div class="core-label">NOVA CORE <i></i></div></div></div>
+      <div class="stat-grid"><article class="stat"><span>OFFENE AUFGABEN</span><b id="stat-tasks">0</b><small>In deinem Aufgabenbereich</small></article><article class="stat"><span>GEDÄCHTNIS</span><b id="stat-memories">0</b><small>Gespeicherte Notizen</small></article><article class="stat"><span>GESPRÄCHE</span><b id="stat-messages">0</b><small>Nachrichten im Verlauf</small></article><article class="stat"><span>KI-ENGINE</span><b id="stat-engine">CORE</b><small id="engine-detail">Lokaler Assistent aktiv</small></article></div>
+      <div class="dashboard-bottom"><article class="panel"><div class="panel-head"><div><span class="eyebrow">SCHNELLSTART</span><h3>Was soll ich tun?</h3></div></div><div class="shortcut-grid"><button data-prompt="Hilf mir, meinen Tag zu planen."><b>◷</b><span>Tag planen<small>Struktur für deinen Tag</small></span><i>↗</i></button><button data-prompt="Zeige mir meine offenen Aufgaben."><b>▤</b><span>Aufgaben ansehen<small>Deine nächsten Schritte</small></span><i>↗</i></button><button data-prompt="Was kannst du bereits für mich tun?"><b>✧</b><span>Fähigkeiten<small>NOVAs aktuelle Funktionen</small></span><i>↗</i></button></div></article><article class="panel"><div class="panel-head"><div><span class="eyebrow">SYSTEMSTATUS</span><h3>Dein NOVA Core</h3></div><span class="live">● ONLINE</span></div><div id="system-summary" class="system-summary">System wird geprüft …</div></article></div>
+    </section>
+    <section class="view hidden" id="assistant-view">
+      <div class="chat-layout"><div class="chat-intro"><div class="eyebrow cyan">VOICE & CONVERSATION</div><h2>Ich höre zu.</h2><p>Schreib mir oder nutze das Mikrofon. Sage „Hey NOVA“, wenn du die Spracheingabe aktivierst.</p><div class="voice-card"><div class="voice-orb" id="voice-orb"><span>N</span></div><div><b id="voice-state">Sprachsystem bereit</b><small>Deutsch · Sprachein- und -ausgabe</small></div></div></div><div class="chat-panel"><div class="panel-head chat-head"><div><b>Gespräch mit NOVA</b><small>Dein persönlicher Assistent</small></div><span class="live">● LIVE</span></div><div id="chat-log" class="chat-log"><div class="message assistant"><div class="message-avatar">N</div><div class="bubble"><b>NOVA</b><p>Hallo! Ich bin NOVA. Was möchtest du heute erledigen?</p></div></div></div><div class="composer"><button id="mic-btn" class="mic-btn" title="Spracheingabe starten">⌁</button><input id="message-input" autocomplete="off" placeholder="Schreib oder sprich mit NOVA …"><button id="send-btn" class="primary send">Senden <span>➜</span></button></div><div class="composer-note">Enter zum Senden · Mikrofon benötigt Browser-Berechtigung · Sprachausgabe kann im Browser erfolgen</div></div></div>
+    </section>
+    <section class="view hidden" id="tasks-view"><div class="section-intro"><div class="eyebrow cyan">PERSONAL PRODUCTIVITY</div><h2>Deine Aufgaben</h2><p>NOVA hält deine nächsten Schritte fest.</p></div><form id="task-form" class="add-form"><input id="task-title" placeholder="Neue Aufgabe hinzufügen …" required maxlength="160"><button class="primary">Aufgabe erstellen ＋</button></form><div id="task-list" class="item-list"></div></section>
+    <section class="view hidden" id="memory-view"><div class="section-intro"><div class="eyebrow cyan">LONG-TERM CONTEXT</div><h2>Mein Gedächtnis</h2><p>Informationen, die NOVA in zukünftigen Gesprächen berücksichtigen kann. Du behältst die Kontrolle und kannst Einträge löschen.</p></div><form id="memory-form" class="add-form"><input id="memory-content" placeholder="Was soll NOVA sich merken?" required maxlength="2000"><button class="primary">Speichern ＋</button></form><div id="memory-list" class="item-list"></div></section>
+    <section class="view hidden" id="abilities-view"><div class="section-intro"><div class="eyebrow cyan">NOVA MODULES</div><h2>Meine Fähigkeiten</h2><p>Ein transparenter Überblick über aktive und geplante Module.</p></div><div id="capability-list" class="capability-grid"></div></section>
+    <footer>NOVA AI <span>•</span> Persönliches Assistenzsystem <span>•</span> Deine Daten bleiben in deiner NOVA-Datenbank</footer>
+  </main>
+</div><script src="/app.js"></script>
+</body></html>
