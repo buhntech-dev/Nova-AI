@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import os from "node:os";
 
 export class NovaCore {
