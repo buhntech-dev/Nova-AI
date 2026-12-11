@@ -1,79 +1,42 @@
-# NOVA AI 2.0
+# NOVA AI — GitHub-only edition
 
-**NOVA** ist ein eigenständiges, erweiterbares persönliches Assistenzsystem mit deutschem Dialog, Sprachoberfläche, lokalem Gedächtnis und Aufgabenverwaltung.
+NOVA ist in dieser Variante eine **statische Browser-Anwendung**. Sie kann direkt aus diesem GitHub-Repository mit GitHub Pages veröffentlicht werden. Es werden kein Node-Server, kein Hosting-Anbieter und keine API-Schlüssel benötigt.
 
-> Dieses Repository enthält die Software und den NOVA-Core. Ein eigenes trainiertes Foundation Model ist nicht enthalten. Für freie KI-Dialoge nutzt NOVA bevorzugt ein lokal auf deinem Rechner laufendes Modell über Ollama. Dadurch kannst du NOVA ohne Cloud-API-Schlüssel betreiben.
+## GitHub Pages aktivieren
 
-## Bereits enthalten
+1. Öffne **Settings → Pages** in diesem Repository.
+2. Wähle bei **Build and deployment** die Option **GitHub Actions**.
+3. Der Workflow `.github/workflows/pages.yml` veröffentlicht den Ordner `public/`.
+4. Nach dem erfolgreichen Workflow ist NOVA unter `https://buhntech-dev.github.io/Nova-AI/` erreichbar.
 
-- NOVA-Core mit eigener Systemlogik, Persönlichkeit und Befehlsverarbeitung
-- Lokale KI-Anbindung über Ollama (bevorzugt) und optional OpenAI-kompatible API als Fallback
-- Deutscher Chat mit Gesprächsverlauf
-- Browser-Spracheingabe und Sprachausgabe
-- SQLite-Langzeitgedächtnis: „Merke dir …“
-- Aufgabenverwaltung per Oberfläche oder Chat: „Erstelle eine Aufgabe: …“
-- Dashboard mit Systemstatus, Statistiken und Fähigkeitsübersicht
-- Responsive Oberfläche für PC, Tablet und Smartphone
-- Transparente Kennzeichnung aktiver und geplanter Module
+Jeder Push auf `main` veröffentlicht die Website erneut.
 
-## Lokal starten
+## Funktionen in der GitHub-only-Version
 
-Voraussetzungen: Node.js 20 oder neuer und npm.
+- Responsive NOVA-Oberfläche
+- Browser-Chat mit einfachen lokalen Befehlen
+- Aufgaben erstellen, abhaken und löschen
+- Notizen im lokalen Browser-Gedächtnis speichern
+- Browser-Spracherkennung und Sprachausgabe (Browser-/Berechtigungsabhängig)
+- Gesprächsverlauf lokal speichern
 
-1. Repository klonen und Abhängigkeiten installieren:
-   ```bash
-   git clone https://github.com/buhntech-dev/Nova-AI.git
-   cd Nova-AI
-   npm install
-   ```
-2. Ollama installieren: https://ollama.com
-3. Ein Modell herunterladen:
-   ```bash
-   ollama pull llama3.2:3b
-   ```
-4. `.env.example` nach `.env` kopieren. Standardwerte sind:
-   ```env
-   PORT=3000
-   OLLAMA_URL=http://127.0.0.1:11434
-   OLLAMA_MODEL=llama3.2:3b
-   ```
-5. NOVA starten:
-   ```bash
-   npm start
-   ```
-6. Im Browser öffnen: http://localhost:3000
+## Ehrliche technische Grenzen
 
-Ollama muss auf demselben Rechner wie NOVA laufen oder über eine erreichbare, abgesicherte Netzwerkadresse verfügbar sein. Für andere Modelle den Namen in `OLLAMA_MODEL` anpassen.
+GitHub Pages liefert nur statische Dateien aus. Es führt **keinen** Node.js-Prozess, keine SQLite-Datenbank und keine KI-Modelle serverseitig aus. Deshalb gilt:
 
-## Chat-Befehle
+- Die aktuelle GitHub-only-Version verwendet einen kleinen regelbasierten Browser-Core, **kein großes generatives KI-Modell**.
+- Aufgaben, Notizen und Gesprächsverlauf liegen in `localStorage` des jeweiligen Browsers. Sie synchronisieren sich nicht zwischen Geräten und können beim Löschen der Browserdaten verloren gehen.
+- NOVA arbeitet nicht im Hintergrund weiter, wenn die Seite geschlossen ist.
+- Das Mikrofon wird nur nach einer bewussten Aktion gestartet; es gibt kein dauerhaftes Aktivierungswort.
+- Für echte generative KI, zentrale Synchronisierung oder einen dauerhaft laufenden Agenten wäre ein zusätzlicher Rechen-/Backend-Dienst erforderlich.
 
-- `Hey NOVA, erstelle eine Aufgabe: Projekt prüfen`
-- `Merke dir: Mein nächster Termin ist am Freitag`
-- `Zeige mir meine offenen Aufgaben`
-- `Was hast du gespeichert?`
-- `Was kannst du?`
+## Projektstruktur
 
-## Architektur
+- `public/index.html`: Benutzeroberfläche
+- `public/styles.css`: Design
+- `public/app.js`: Browser-Core und lokale Speicherung
+- `.github/workflows/pages.yml`: automatische Veröffentlichung über GitHub Pages
 
-- `server.js`: HTTP-API, SQLite-Datenbank und Server
-- `src/nova-core.js`: NOVA-Persönlichkeit, Befehlslogik, Gedächtniskontext und Modell-Routing
-- `public/`: Dashboard, Chat, Sprache und Verwaltungsoberflächen
-- `data/nova.sqlite`: lokale Datenbank (wird beim ersten Start angelegt, nicht committen)
+## Datenschutz
 
-## Roadmap – noch nicht als fertige Funktion verfügbar
-
-- Echtes Aktivierungswort „Hey NOVA“ im Hintergrund (derzeit Mikrofon-Button / Browser-Spracherkennung)
-- Sichere PC-Steuerung mit expliziter Aktionsfreigabe
-- GitHub-, Kalender-, E-Mail- und Discord-Integrationen
-- Smart-Home-Anbindung
-- Bildschirm- und Kameraanalyse mit separater Berechtigung
-- Benutzerkonten, Rollen und geschützter Fernzugriff
-- Eigene Trainingspipeline / Fine-Tuning und Modellbewertung
-
-## Sicherheit
-
-NOVA führt keine beliebigen Shell-Befehle aus und behauptet nicht, externe Dienste oder Programme verändert zu haben. Kritische, öffentliche oder irreversible Aktionen benötigen später eine gesonderte Freigabe. Vor einer Veröffentlichung im Internet müssen Authentifizierung, HTTPS, Zugriffsschutz für die API und sichere Datenbank-Backups eingerichtet werden. API-Schlüssel gehören ausschließlich in lokale Umgebungsvariablen und niemals in GitHub.
-
-## Lizenz
-
-Noch nicht festgelegt.
+Alle persönlichen Inhalte werden lokal im Browser gespeichert. Sie werden nicht an einen NOVA-Server übertragen. Teile deinen Browser nicht mit anderen Personen, wenn deine lokalen NOVA-Notizen privat bleiben sollen.
