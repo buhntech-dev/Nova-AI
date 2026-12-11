@@ -105,7 +105,7 @@ app.post("/api/memories", (req, res) => {
   res.status(201).json({ ok: true });
 });
 app.delete("/api/memories/:id", (req, res) => {
-  db.prepare("DELETE FROM memories WHERE id=?",).run(req.params.id);
+  db.prepare("DELETE FROM memories WHERE id=?").run(req.params.id);
   res.json({ ok: true });
 });
 
