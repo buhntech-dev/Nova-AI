@@ -1,11 +1,16 @@
 {
   "name": "nova-ai-assistant",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "NOVA AI - German voice-first personal assistant web app",
+  "description": "NOVA AI – personal German voice-first assistant with local model engine, memory and task core",
   "type": "module",
-  "scripts": { "start": "node server.js", "dev": "node --watch server.js" },
-  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
   "dependencies": {
     "better-sqlite3": "^11.8.1",
     "dotenv": "^16.4.7",
